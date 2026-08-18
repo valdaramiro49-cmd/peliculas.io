@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peliculas y Series de todas las plataformas GRATIS</title>
+
+<style>
+/* ===== ESTILO GENERAL ===== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #8b0000, #000000); /* rojo → negro */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 30px 10px;
+    color: #fff;
+}
+
+/* Contenedor principal */
+.container {
+    width: 100%;
+    max-width: 480px;
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(15px);
+    border-radius: 28px;
+    padding: 35px 25px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.55);
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.20);
+}
+
+/* Imagen redonda */
+.avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid rgba(255,255,255,0.7);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+}
+
+/* Titulos */
+.title {
+    margin: 18px 0 5px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 15px;
+    opacity: 0.9;
+    margin-bottom: 15px;
+}
+
+.desc {
+    font-size: 14px;
+    opacity: 0.95;
+    line-height: 1.45;
+    margin-bottom: 25px;
+}
+
+/* ===== LINKS ===== */
+.link-card {
+    display: flex;
+    align-items: center;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(8px);
+    border-radius: 18px;
+    text-decoration: none;
+    color: #fff;
+    font-size: 16px;
+    transition: 0.2s ease;
+    border: 1px solid rgba(255,255,255,0.25);
+}
+
+.link-card:hover {
+    transform: scale(1.04);
+    background: rgba(255,255,255,0.18);
+    border-color: rgba(255,0,0,0.55);
+}
+
+.icon {
+    font-size: 24px;
+    margin-right: 12px;
+}
+
+.text {
+    text-align: left;
+    line-height: 1.2;
+}
+
+.text span {
+    display: block;
+    font-size: 12px;
+    opacity: 0.75;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    margin-top: 25px;
+    font-size: 15px;
+    opacity: 0.9;
+}
+
+.cafecito {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 12px 20px;
+    background: #ff3b3b;
+    color: #000;
+    border-radius: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.55);
+    transition: 0.2s ease;
+}
+
+.cafecito:hover { transform: scale(1.08); }
+
+
+/* ===== CARTEL REMOTO CORREGIDO SIN ESPACIOS ===== */
+#cartel-remoto {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    width: 12%;         /* Ajustá este ancho a lo que necesites */
+    padding: 0;           /* Cero espacio interno */
+    margin: 0;
+    line-height: 0;      /* Elimina espacios fantasma de texto */
+    background: none;     /* Quitamos el fondo para que no se vea nada detrás */
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.20);
+    z-index: 9999;
+    overflow: hidden;    /* Recorta la imagen a los bordes redondeados */
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    animation: latido 2.2s infinite ease-in-out;
+}
+
+#cartel-remoto.mostrar { opacity: 1; transform: translateY(0); }
+
+#cerrar-cartel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: rgba(0,0,0,0.3); /* Fondo oscuro para que se vea la X */
+    color: white;
+    border: none;
+    width: 25px;
+    height: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+/* La imagen ahora se adapta perfecto */
+#cartel-remoto img {
+    width: 100%;
+    height: auto;
+    display: block;      /* Crucial para eliminar espacio abajo y a la derecha */
+    border: none;
+}
+
+/* Latido suave */
+@keyframes latido {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+   /* boton BLOQUEADOR en perfil */ 
+ .btn-perfil {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 14px 22px;
+    background: linear-gradient(135deg, #ff3b3b, #b30000);
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+    transition: 0.25s ease;
+    font-size: 15px;
+}
+
+.btn-perfil:hover {
+    transform: scale(1.08);
+    background: linear-gradient(135deg, #ff5c5c, #e60000);
+}
+    /* boton Wheretowatch en perfil */ 
+ .btn2-perfil {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 16px;
+     font-size: 14px;
+   background: linear-gradient(135deg, #2f80ff, #003f9e);
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+    transition: 0.25s ease;
+}
+
+.btn2-perfil:hover {
+    transform: scale(1.08);
+    background: linear-gradient(135deg, #4d97ff, #005ad6);
+}  
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <img src="busca/icon-series.png" class="avatar">
+
+    <div class="title">PELICULAS y SERIES x PC2000</div>
+    <div class="subtitle">Los mejores sitios para ver CINE en casa.x Ramiro Valda</div>
+
+    <p class="desc">
+        Las mejores sitios con pelis y series de TODAS LAS PALTAFORMAS  Servicio Técnico Software & Hardware 2026<br>
+        <strong>MIRA CINE y SERIES GRATIS</strong>
+    </p>
+
+    <div class="subtitle">
+       <a href="https://ublockorigin.com/es" target="_blank" class="btn-perfil">
+    🚫 BLOQUEADOR ANUNCIOS GRATUITO 🚫
+</a>
+       <a href="https://www.wheretowatch.stream" target="_blank" class="btn2-perfil">
+     🔍 DONDE VER la PELI o SERIE? 🔍
+</a>
+
+    </div>
+<br><br>
+<div>
+<!-- ===== LINKS DE PELÍCULAS / SERIES ===== -->
+
+<a class="link-card" href="https://zonahack.com.ar" target="_blank">
+    <div class="icon">🎬</div>
+    <div class="text"><b>ZonaHack 2.0 (también app para Android)</b><span>zonahack.com.ar</span></div>
+</a>
+        
+ <a class="link-card" href="https://moviesfree.cv/" target="_blank">
+    <div class="icon">🎬</div>
+    <div class="text"><b>Movies Free</b><span>moviesfree.tv</span></div>
+</a>   
+    
+  <a class="link-card" href="https://cinehd.cc/home/" target="_blank">
+    <div class="icon">🎬</div>
+    <div class="text"><b>Cine HD</b><span>cinehd.cc</span></div>
+</a>   
+      
+  <a class="link-card" href="https://vidbox.cc/home" target="_blank">
+    <div class="icon">🎬</div>
+    <div class="text"><b>VidBOX</b><span>vidbox.cc</span></div>
+</a> 
+        
+  <a class="link-card" href="https://1flex.nl" target="_blank">
+    <div class="icon">🎬</div>
+    <div class="text"><b>1 FLEX</b><span>1flex.nl</span></div>
+</a> 
+        
+  <a class="link-card" href="https://skyflixer.fun" target="_blank">
+    <div class="icon">🎬</div>
+    <div class="text"><b>SkyFLIXER</b><span>skyflixer.fun</span></div>
+</a> 
+
+ <a class="link-card" href="https://mappl.tv/" target="_blank">
+    <div class="icon">🎬</div>
+    <div class="text"><b>Mapple TV</b><span>mappl.tv</span></div>
+</a> 
+    
+ <a class="link-card" href="https://streamex.net" target="_blank">
+    <div class="icon">🎬</div>
+    <div class="text"><b>StreamEX</b><span>streamex.net</span></div>
+</a>   
+    
+ <a class="link-card" href="https://cineby.gd" target="_blank">
+    <div class="icon">🎬</div>
+    <div class="text"><b>Cine by</b><span>cineby.gbt</span></div>
+</a>   
+    
+<a class="link-card" href="https://peelink2.com" target="_blank">
+    <div class="icon">🎬</div>
+    <div class="text"><b>Peelink 2</b><span>peelink2.com</span></div>
+</a>
+    
+ <a class="link-card" href="https://argflix.com" target="_blank">
+    <div class="icon">🎬</div>
+    <div class="text"><b>ArgFlix</b><span>argflix.com</span></div>
+</a> 
+    
+<a class="link-card" href="https://freetv.com" target="_blank">
+    <div class="icon">📺</div>
+    <div class="text"><b>FreeTV</b><span>freetv.com</span></div>
+</a>
+
+<a class="link-card" href="https://gnula.me" target="_blank">
+    <div class="icon">🎬</div>
+    <div class="text"><b>Gnula</b><span>gnula.me</span></div>
+</a>
+
+<a class="link-card" href="https://gnula.life" target="_blank">
+    <div class="icon">🎬</div>
+    <div class="text"><b>Gnula 2</b><span>gnula.life</span></div>
+</a>
+
+<a class="link-card" href="https://pluto.tv" target="_blank">
+    <div class="icon">📺</div>
+    <div class="text"><b>PlutoTV</b><span>pluto.tv</span></div>
+</a>
+
+<a class="link-card" href="https://watch.plex.tv" target="_blank">
+    <div class="icon">📺</div>
+    <div class="text"><b>Plex TV</b><span>watch.plex.tv</span></div>
+</a>
+
+<a class="link-card" href="https://butaca.tv" target="_blank">
+    <div class="icon">🎬</div>
+    <div class="text"><b>Butaca TV</b><span>butaca.tv</span></div>
+</a>
+
+<a class="link-card" href="https://cinecalidad.rs" target="_blank">
+    <div class="icon">🎬</div>
+    <div class="text"><b>Cine Calidad</b><span>cinecalidad.rs</span></div>
+</a>
+
+<a class="link-card" href="https://pelismkvhd.com" target="_blank">
+    <div class="icon">🎬</div>
+    <div class="text"><b>Pelis MKV HD</b><span>pelismkvhd.com</span></div>
+</a>
+
+<a class="link-card" href="https://mega-mkv.com" target="_blank">
+    <div class="icon">🎬</div>
+    <div class="text"><b>Mega MKV HD</b><span>mega-mkv.com</span></div>
+</a>
+
+<a class="link-card" href="https://ver-peliculas-online.org" target="_blank">
+    <div class="icon">🎬</div>
+    <div class="text"><b>Películas Online</b><span>ver-peliculas-online.org</span></div>
+</a>
+
+<a class="link-card" href="https://mirandopeliculas.com" target="_blank">
+    <div class="icon">🎬</div>
+    <div class="text"><b>Mirando Películas</b><span>mirandopeliculas.com</span></div>
+</a>
+    
+<a class="link-card" href="https://pelicinehd.com/" target="_blank">
+    <div class="icon">🎬</div>
+    <div class="text"><b>Peli Cine HD</b><span>Peliculas y Series</span></div>
+</a>
+    
+<a class="link-card" href="https://www.rtve.es/play/" target="_blank">
+    <div class="icon">🎬</div>
+    <div class="text"><b>RTVE Play</b><span>Tv Española</span></div>
+</a>
+    
+<a class="link-card" href="https://www.rakuten.tv" target="_blank">
+    <div class="icon">🎬</div>
+    <div class="text"><b>Rakuten TV (sólo España)</b><span>Plataforma Española</span></div>
+</a>
+
+<a class="link-card" href="https://ww4.fmovies.co/home/" target="_blank">
+    <div class="icon">🎬</div>
+    <div class="text"><b>FMovies</b><span>Peliculas y Series</span></div>
+</a>
+
+<a class="link-card" href="https://la.movie/" target="_blank">
+    <div class="icon">🎬</div>
+    <div class="text"><b>LA Movie</b><span>Peliculas y Series</span></div>
+</a>
+
+ <a class="link-card" href="https://pelis24.blog/" target="_blank">
+    <div class="icon">🎬</div>
+    <div class="text"><b>Pelis 24hs</b><span>Peliculas y Series</span></div>
+</a>
+    
+ <a class="link-card" href="https://themoviebox.org" target="_blank">
+    <div class="icon">🎬</div>
+    <div class="text"><b>Movie Box</b><span>Peliculas y Series</span></div>
+</a>
+    <br>
+ <a class="link-card" href="" target="_blank">
+    <div class="icon">📱</div>
+    <div class="text"><b>APP para Android</b><span>TV/Celular/TVBox y Sistemas Android</span></div>
+</a>
+<a class="link-card" href="" target="_blank">
+    <div class="icon">🔢</div>
+    <div class="text"><b>Códigos Downloader</b><span>para APP Downloader TVSmart</span></div>
+</a>
+    <a class="link-card" href="" target="_blank">
+    <div class="icon">🤝</div>
+    <div class="text"><b>Suscripciones OFICIALES + Económicas</b><span>Plataformas oficiales</span></div>
+</a>   
+</div>
+
+<!-- === FOOTER === -->
+<footer>
+    <strong>VALORA MI TRABAJO ok </strong>🙏🏻 porfa!<br>¿Querés invitarme un cafecito?
+    <br>
+    <a class="cafecito" href="" target="_blank">
+        ☕ Invitame un café
+    </a>
+    <br><br>Cualquier ayuda sirve!<br>
+</footer>
+    </div>
+
+<!-- === CARTEL REMOTO === -->
+<div id="cartel-remoto">
+  <button id="cerrar-cartel" onclick="this.parentElement.style.display='none'">&times;</button>
+  <a href="https://wa.me" target="_blank">
+    <img id="img-remoto" src="" alt="Soporte">
+  </a>
+</div>
+
+<script>
+  const imagenes = [
+    "banner_remoto.png",
+    "banner_remoto2.png"
+  ];
+
+  const imagenRandom = imagenes[Math.floor(Math.random() * imagenes.length)];
+  document.getElementById("img-remoto").src = imagenRandom;
+</script>
+
+
+<script>
+setTimeout(() => {
+    document.getElementById("cartel-remoto").classList.add("mostrar");
+}, 300);
+
+setTimeout(() => {
+    document.getElementById("cartel-remoto").classList.remove("mostrar");
+}, 10000);
+
+document.getElementById("cerrar-cartel").onclick = () => {
+    document.getElementById("cartel-remoto").classList.remove("mostrar");
+};
+</script>
+
+</body>
+</html>
